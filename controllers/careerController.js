@@ -68,7 +68,12 @@ console.log("SMTP Connected Successfully");
     return res.status(200).json({ success: true, message: 'Application submitted successfully.' });
 
   } catch (error) {
-    console.error('Error sending application email:', error);
+    console.error('EMAIL ERROR DETAILS:', {
+  message: error.message,
+  code: error.code,
+  response: error.response,
+  command: error.command
+});
     return res.status(500).json({ success: false, message: 'Failed to submit application. Please try again later.' });
   }
 };
