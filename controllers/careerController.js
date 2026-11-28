@@ -20,11 +20,10 @@ const handleCareerApplication = async (req, res) => {
     const targetEmail = process.env.EMAIL;
 
     // Configure Nodemailer transporter using GoDaddy configuration
-  const transporter = nodemailer.createTransport({
-  host: "smtpout.secureserver.net",
-port: 587,
-secure: false,
-requireTLS: true,
+const transporter = nodemailer.createTransport({
+  host: process.env.SMTP_HOST,
+  port: Number(process.env.SMTP_PORT),
+  secure: Number(process.env.SMTP_PORT) === 465,
   auth: {
     user: process.env.EMAIL,
     pass: process.env.EMAIL_PASSWORD,
