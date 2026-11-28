@@ -1,6 +1,7 @@
 const nodemailer = require('nodemailer');
 const { companyCareerTemplate, customerCareerAutoReplyTemplate } = require('../utils/emailTemplates');
 
+
 const handleCareerApplication = async (req, res) => {
   try {
     const { jobTitle, fullName, email, phone, experience } = req.body || {};
